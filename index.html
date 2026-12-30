@@ -27,14 +27,12 @@ button{font:600 20px 'Cormorant Garamond',Georgia,serif;color:#fff;cursor:pointe
 .go:active{transform:scale(.96)}
 .back{margin-top:10px;background:none;border:0;color:#b98c90;font-size:17px;min-height:44px;padding:0 20px}
 button:focus-visible{outline:2px solid #ff8d9c;outline-offset:3px}
-/* экран 2: роза в раме */
 .frame{width:min(76vw,40vh,360px);height:min(90vw,46vh,420px);margin:0 auto 22px;border-radius:200px 200px 8px 8px;border:1px solid #d9a08f66;padding:8px}
 .frame div{height:100%;overflow:hidden;border-radius:inherit;background:radial-gradient(circle,#5a0b1a,#120204 75%)}
 .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);animation:zoom 14s ease-in-out infinite alternate}
 @keyframes zoom{to{transform:scale(1.4) rotate(9deg)}}
 #s3{--g:#4a0a18}
 .glow h1{font-size:clamp(32px,9vw,46px);text-shadow:0 0 28px #ff2a4d99}
-/* экран 4: раскрытие */
 #s4 .rose{width:min(108vw,58vh,560px);height:min(108vw,58vh,560px);left:50%;transform:translateX(-50%);margin-left:0;animation:none}
 #s4 img{opacity:0;transform:scale(.6) rotate(-35deg);transition:opacity 1.6s,transform 4.5s cubic-bezier(.2,.6,.2,1)}
 #s4.on img{transform:scale(1.04)}
@@ -52,81 +50,46 @@ button:focus-visible{outline:2px solid #ff8d9c;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.rose,.frame img,.heart{animation:none!important}}
 </style></head><body>
 <nav aria-label="Прогресс"><i></i><i></i><i></i><i></i><i></i></nav>
-
 <section id="s1"><div class="in">
-<div class="rose"><img src="assets/bud.webp" alt="Красная роза"></div>
+<div class="rose"><img src="bud.webp" alt="Красная роза"></div>
 <h1>У меня для тебя кое-что особенное...</h1>
 <button class="go" data-to="1">Посмотреть сюрприз <svg class="heart" viewBox="0 0 24 22"><use href="#h"/></svg></button>
 </div></section>
-
 <section id="s2"><div class="in">
-<div class="frame"><div><img src="assets/half.webp" alt="Раскрывающаяся роза"></div></div>
+<div class="frame"><div><img src="half.webp" alt="Раскрывающаяся роза"></div></div>
 <h1>Знаешь, иногда среди множества людей встречается человек, который просто делает день немного лучше.</h1>
 <button class="go" data-to="2">Дальше →</button><button class="back" data-to="0">← Назад</button>
 </div></section>
-
 <section id="s3"><div class="in glow">
-<div class="rose" style="width:min(56vw,28vh);height:min(56vw,28vh)"><img src="assets/bloom.webp" alt="Красная роза"></div>
+<div class="rose" style="width:min(56vw,28vh);height:min(56vw,28vh)"><img src="bloom.webp" alt="Красная роза"></div>
 <h1>Ты самая лучшая староста <svg class="heart" viewBox="0 0 24 22"><use href="#h"/></svg></h1>
 <p>И это не просто комплимент. Мне действительно нравится твоя улыбка, твоя энергия и то, какая ты.</p>
 <button class="go" data-to="3">Ещё кое-что...</button><button class="back" data-to="1">← Назад</button>
 </div></section>
-
 <section id="s4"><div class="in">
-<div class="rose"><img src="assets/bud.webp" alt=""><img src="assets/half.webp" alt=""><img src="assets/bloom.webp" alt="Роза раскрывается"></div>
+<div class="rose"><img src="bud.webp" alt=""><img src="half.webp" alt=""><img src="bloom.webp" alt="Роза раскрывается"></div>
 <h1>Есть кое-что, что я хотел тебе сказать...</h1>
 <button class="go" data-to="4">Открыть послание ♡</button><button class="back" data-to="2">← Назад</button>
 </div></section>
-
 <section id="s5"><div class="in">
-<div class="rose"><img src="assets/bloom.webp" alt="Красная роза"></div>
+<div class="rose"><img src="bloom.webp" alt="Красная роза"></div>
 <h1>Ты мне нравишься <svg class="heart" viewBox="0 0 24 22"><use href="#h"/></svg></h1>
 <p>Просто хотел, чтобы ты это знала. Надеюсь, этот маленький сюрприз подарил тебе улыбку.</p>
 <button class="back" data-to="3">← Назад</button><button class="back" data-to="0">Посмотреть сначала</button>
 </div></section>
-
 <svg width="0" height="0" style="position:absolute"><path id="h" d="M12 21C5 15.500 1 11.800 1 7a6 6 0 0 1 11-3.300A6 6 0 0 1 23 7c0 4.800-4 8.500-11 14z"/></svg>
 <canvas></canvas>
 <script>
 var S=document.querySelectorAll('section'),D=document.querySelectorAll('nav i'),cur=0,lock=0;
-function show(n){
-  cur=n;
-  for(var i=0;i<5;i++){S[i].classList.toggle('on',i===n);D[i].classList.toggle('on',i<=n)}
-  S[n].scrollTop=0;
-}
-document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-to]');
-  if(!b||Date.now()<lock)return;
-  lock=Date.now()+600;show(+b.getAttribute('data-to'));
-});
+function show(n){cur=n;for(var i=0;i<5;i++){S[i].classList.toggle('on',i===n);D[i].classList.toggle('on',i<=n)}S[n].scrollTop=0}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-to]');if(!b||Date.now()<lock)return;lock=Date.now()+600;show(+b.getAttribute('data-to'))});
 show(0);
-
 var c=document.querySelector('canvas'),x=c.getContext('2d'),W,H,P=[];
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function size(){var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}
 size();addEventListener('resize',size);
 for(var i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),s:Math.random(),a:Math.random()*6.3});
-function draw(t){
-  x.clearRect(0,0,W,H);
-  var petals=[0,0,14,8,30][cur];
-  P.forEach(function(p,i){
-    p.y+=i<petals?.0009+p.s*.0014:-.00025*(p.s+.2);
-    if(p.y>1.08)p.y=-.08;if(p.y<-.08)p.y=1.08;
-    var X=p.x*W+Math.sin(t/1400+p.a)*28,Y=p.y*H;
-    x.save();x.translate(X,Y);
-    if(i<petals){
-      var k=6+p.s*11;x.rotate(t/1600+p.a);x.scale(1,.35+.65*Math.abs(Math.sin(t/900+p.a)));
-      var g=x.createLinearGradient(-k,-k,k,k);g.addColorStop(0,'#e3193d');g.addColorStop(1,'#4d020f');
-      x.fillStyle=g;x.globalAlpha=.85;x.beginPath();x.moveTo(0,k);
-      x.bezierCurveTo(-k*1.5,k*.2,-k,-k*1.2,0,-k*.7);x.bezierCurveTo(k,-k*1.2,k*1.5,k*.2,0,k);x.fill();
-    }else{
-      x.globalAlpha=.15+.45*Math.abs(Math.sin(t/1100+p.a));x.fillStyle='#ff9aa8';
-      x.beginPath();x.arc(0,0,.5+p.s*1.4,0,6.3);x.fill();
-    }
-    x.restore();
-  });
-  requestAnimationFrame(draw);
-}
+function draw(t){x.clearRect(0,0,W,H);var petals=[0,0,14,8,30][cur];P.forEach(function(p,i){p.y+=i<petals?.0009+p.s*.0014:-.00025*(p.s+.2);if(p.y>1.08)p.y=-.08;if(p.y<-.08)p.y=1.08;var X=p.x*W+Math.sin(t/1400+p.a)*28,Y=p.y*H;x.save();x.translate(X,Y);if(i<petals){var k=6+p.s*11;x.rotate(t/1600+p.a);x.scale(1,.35+.65*Math.abs(Math.sin(t/900+p.a)));var g=x.createLinearGradient(-k,-k,k,k);g.addColorStop(0,'#e3193d');g.addColorStop(1,'#4d020f');x.fillStyle=g;x.globalAlpha=.85;x.beginPath();x.moveTo(0,k);x.bezierCurveTo(-k*1.5,k*.2,-k,-k*1.2,0,-k*.7);x.bezierCurveTo(k,-k*1.2,k*1.5,k*.2,0,k);x.fill()}else{x.globalAlpha=.15+.45*Math.abs(Math.sin(t/1100+p.a));x.fillStyle='#ff9aa8';x.beginPath();x.arc(0,0,.5+p.s*1.4,0,6.3);x.fill()}x.restore()});requestAnimationFrame(draw)}
 if(!calm)requestAnimationFrame(draw);
 </script>
 </body></html>
